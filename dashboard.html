@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ড্যাশবোর্ড - শরীফ কিন্ডার গার্টেন অ্যান্ড জুনিয়র স্কুল</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fmtsassoovpjmalkigbm.supabase.co">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+</head>
+<body>
+    <header class="top-banner">
+        <div class="container">
+            <div class="top-banner-inner">
+                <div class="top-banner-left">
+                    <a href="login.html" class="top-icon" title="Login">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                    </a>
+                    <a href="mailto:sharifkindergarten@gmail.com" class="top-icon" title="Email">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    </a>
+                    <a href="https://www.facebook.com/sharifkindergartenandjuniorschool" target="_blank" class="top-icon" title="Facebook">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    </a>
+                </div>
+                <a href="index.html" class="banner-logo">
+                    <h1>Sharif Kinder Garten &amp; Junior School</h1>
+                    <p>শরীফ কিন্ডার গার্টেন অ্যান্ড জুনিয়র স্কুল</p>
+                </a>
+                <div class="top-banner-right">
+                    <a href="#" class="top-btn top-btn-outline" id="logoutBtn" onclick="logout()">LOGOUT</a>
+                    <a href="admin.html" class="top-btn top-btn-orange" id="adminPanelBtnTop" style="display:none;">ADMIN PANEL</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link">HOME</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="programs.html" class="nav-link">Academic</a></li>
+                    <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                    <li><a href="notice.html" class="nav-link">Notice</a></li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Loading Spinner -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>তথ্য লোড হচ্ছে...</p>
+        </div>
+    </div>
+
+    <!-- Error Banner -->
+    <div class="error-banner hidden" id="errorBanner">
+        <p id="errorMsg">তথ্য লোড করতে সমস্যা হয়েছে।</p>
+        <button onclick="location.reload()" class="btn btn-primary btn-sm">আবার চেষ্টা করুন</button>
+    </div>
+
+    <section class="dashboard-section">
+        <div class="container">
+            <div class="dashboard-header" data-aos="fade-up">
+                <div class="dashboard-title-row">
+                    <div>
+                        <h2>ড্যাশবোর্ড</h2>
+                        <p id="welcomeMsg">স্বাগতম!</p>
+                    </div>
+                    <div class="dashboard-actions" id="dashboardActions">
+                        <button class="btn btn-primary btn-sm" onclick="refreshData()"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>রিফ্রেশ</button>
+                        <a href="admin.html" class="btn btn-primary btn-sm" id="adminPanelBtn" style="display:none;"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>অ্যাডমিন প্যানেল</a>
+                        <a href="login.html" class="btn btn-primary btn-sm" id="addStudentBtn" style="display:none;">নতুন ছাত্র যোগ করুন</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid" data-aos="fade-up" data-aos-delay="100">
+                <div class="stat-card stat-blue">
+                    <div class="stat-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+                    <div class="stat-number" id="totalStudents">-</div>
+                    <div class="stat-label" id="labelStudents">মোট ছাত্র/ছাত্রী</div>
+                </div>
+                <div class="stat-card stat-green">
+                    <div class="stat-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg></div>
+                    <div class="stat-number" id="totalParents">-</div>
+                    <div class="stat-label" id="labelParents">মোট অভিভাবক</div>
+                </div>
+                <div class="stat-card stat-orange">
+                    <div class="stat-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+                    <div class="stat-number" id="todayRegistrations">-</div>
+                    <div class="stat-label" id="labelToday">আজকের নিবন্ধন</div>
+                </div>
+                <div class="stat-card stat-purple">
+                    <div class="stat-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+                    <div class="stat-number" id="totalClasses">৮</div>
+                    <div class="stat-label" id="labelClasses">মোট শ্রেণি</div>
+                </div>
+            </div>
+
+            <!-- My Profile (for parents) -->
+            <div class="dashboard-card hidden" id="myProfileSection" data-aos="fade-up" data-aos-delay="200">
+                <div class="card-header">
+                    <h3>আমার সন্তানের প্রোফাইল</h3>
+                    <a href="login.html#register" class="btn btn-primary btn-sm" id="addChildBtn">আরেকটি সন্তান যোগ করুন</a>
+                </div>
+                <div class="card-body" id="myProfile">
+                    <p class="no-data">কোনো প্রোফাইল পাওয়া যায়নি।</p>
+                </div>
+            </div>
+
+            <!-- Parent Info Card -->
+            <div class="dashboard-card hidden" id="parentInfoSection" data-aos="fade-up" data-aos-delay="250">
+                <div class="card-header">
+                    <h3>আমার তথ্য</h3>
+                </div>
+                <div class="card-body" id="parentInfo">
+                </div>
+            </div>
+
+            <!-- All Students Table (Admin view) -->
+            <div class="dashboard-card hidden" id="allStudentsSection" data-aos="fade-up" data-aos-delay="300">
+                <div class="card-header">
+                    <h3>সকল নিবন্ধিত ছাত্র/ছাত্রী <span class="badge" id="totalBadge">0</span></h3>
+                    <div class="card-actions">
+                        <input type="text" id="searchInput" placeholder="নাম বা ফোন দিয়ে খুঁজুন..." class="search-input">
+                        <select id="filterClass" class="filter-select">
+                            <option value="">সকল শ্রেণি</option>
+                            <option value="প্লে">প্লে</option>
+                            <option value="নার্সারি">নার্সারি</option>
+                            <option value="কেজি">কেজি</option>
+                            <option value="প্রথম শ্রেণি">প্রথম শ্রেণি</option>
+                            <option value="দ্বিতীয় শ্রেণি">দ্বিতীয় শ্রেণি</option>
+                            <option value="তৃতীয় শ্রেণি">তৃতীয় শ্রেণি</option>
+                            <option value="চতুর্থ শ্রেণি">চতুর্থ শ্রেণি</option>
+                            <option value="পঞ্চম শ্রেণি">পঞ্চম শ্রেণি</option>
+                            <option value="ষষ্ঠ শ্রেণি">ষষ্ঠ শ্রেণি</option>
+                            <option value="সপ্তম শ্রেণি">সপ্তম শ্রেণি</option>
+                            <option value="অষ্টম শ্রেণি">অষ্টম শ্রেণি</option>
+                        </select>
+                        <select id="filterGender" class="filter-select">
+                            <option value="">সকল লিঙ্গ</option>
+                            <option value="ছেলে">ছেলে</option>
+                            <option value="মেয়ে">মেয়ে</option>
+                        </select>
+                        <button class="btn btn-primary btn-sm" onclick="exportData()"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>CSV ডাউনলোড</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="data-table" id="studentsTable">
+                            <thead>
+                                <tr>
+                                    <th>ক্রমিক</th>
+                                    <th>ছবি</th>
+                                    <th>ছাত্র/ছাত্রীর নাম</th>
+                                    <th>শ্রেণি</th>
+                                    <th>লিঙ্গ</th>
+                                    <th>অভিভাবক</th>
+                                    <th>ফোন</th>
+                                    <th>ইমেইল</th>
+                                    <th>নিবন্ধনের তারিখ</th>
+                                    <th>অ্যাকশন</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentsTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="no-data hidden" id="noDataMsg">কোনো তথ্য পাওয়া যায়নি।</p>
+                    <div class="table-footer" id="tableFooter">
+                        <p id="showingCount">মোট ০টি ফলাফল দেখানো হচ্ছে</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Detail Modal -->
+    <div class="modal-overlay hidden" id="studentModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="modal-header">
+                <h3>ছাত্র/ছাত্রীর বিস্তারিত তথ্য</h3>
+            </div>
+            <div class="modal-body" id="modalBody">
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary btn-sm" onclick="closeModal()">বন্ধ করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>শরীফ কিন্ডার গার্টেন অ্যান্ড জুনিয়র স্কুল</h3>
+                    <p>গুণগত শিক্ষা ও যত্নের মাধ্যমে উজ্জ্বল ভবিষ্যৎ গড়ে তোলা।</p>
+                </div>
+                <div class="footer-section">
+                    <h4>দ্রুত লিংক</h4>
+                    <ul>
+                        <li><a href="index.html">হোম</a></li>
+                        <li><a href="about.html">আমাদের সম্পর্কে</a></li>
+                        <li><a href="programs.html">প্রোগ্রামসমূহ</a></li>
+                        <li><a href="gallery.html">গ্যালারি</a></li>
+                        <li><a href="contact.html">যোগাযোগ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>যোগাযোগের তথ্য</h4>
+                    <p>&#128222; <a href="tel:+8801684761537" class="footer-link">01684761537</a></p>
+                    <p>&#9993;&#65039; <a href="mailto:sharifkindergarten@gmail.com" class="footer-link">sharifkindergarten@gmail.com</a></p>
+                    <p>&#128216; <a href="https://www.facebook.com/sharifkindergartenandjuniorschool" target="_blank" class="footer-link">ফেসবুক পেজ</a></p>
+                    <p>&#128204; <a href="https://maps.app.goo.gl/kXUZ3Yyi6Nat36qbA" target="_blank" class="footer-link">গুগল ম্যাপে আমাদের খুঁজুন</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>কপিরাইট &#169; ২০২৬ শরীফ কিন্ডার গার্টেন অ্যান্ড জুনিয়র স্কুল। সর্বস্বত্ব সংরক্ষিত।</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js" defer></script>
+    <script src="supabase.js"></script>
+    <script src="auth.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

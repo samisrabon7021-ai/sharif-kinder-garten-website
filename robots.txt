@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sharifkindergarten.netlify.app/sitemap.xml
